@@ -1,0 +1,92 @@
+[
+  {
+    "id": "T01",
+    "name": "Antraknosa",
+    "input": ["G10", "G11"],
+    "expected_status": "ok",
+    "expected_rules": ["R04"],
+    "expected_warnings": 0,
+    "expected_ignored": []
+  },
+  {
+    "id": "T02",
+    "name": "Layu Fusarium",
+    "input": ["G07", "G08"],
+    "expected_status": "ok",
+    "expected_rules": ["R02"],
+    "expected_warnings": 0,
+    "expected_ignored": []
+  },
+  {
+    "id": "T03",
+    "name": "Layu Bakteri",
+    "input": ["G06", "G09"],
+    "expected_status": "ok",
+    "expected_rules": ["R03"],
+    "expected_warnings": 0,
+    "expected_ignored": []
+  },
+  {
+    "id": "T04",
+    "name": "Virus Kuning",
+    "input": ["G02", "G04", "G05"],
+    "expected_status": "ok",
+    "expected_rules": ["R01"],
+    "expected_warnings": 0,
+    "expected_ignored": []
+  },
+  {
+    "id": "T05",
+    "name": "Dua kesimpulan",
+    "input": ["G10", "G11", "G12", "G13"],
+    "expected_status": "ok",
+    "expected_rules": ["R04", "R05"],
+    "expected_warnings": 0,
+    "expected_ignored": []
+  },
+  {
+    "id": "T06",
+    "name": "Ulat Grayak",
+    "input": ["G17", "G18"],
+    "expected_status": "ok",
+    "expected_rules": ["R10"],
+    "expected_warnings": 0,
+    "expected_ignored": []
+  },
+  {
+    "id": "T07",
+    "name": "Input kosong",
+    "input": [],
+    "expected_status": "kosong",
+    "expected_rules": [],
+    "expected_warnings": 0,
+    "expected_ignored": []
+  },
+  {
+    "id": "T08",
+    "name": "Gejala tidak cukup",
+    "input": ["G01"],
+    "expected_status": "tidak_cocok",
+    "expected_rules": [],
+    "expected_warnings": 0,
+    "expected_ignored": []
+  },
+  {
+    "id": "T09",
+    "name": "Gejala bertentangan",
+    "input": ["G06", "G07"],
+    "expected_status": "tidak_cocok",
+    "expected_rules": [],
+    "expected_warnings": 1,
+    "expected_ignored": []
+  },
+  {
+    "id": "T10",
+    "name": "Kode tidak valid",
+    "input": ["G99", "G10", "G11"],
+    "expected_status": "ok",
+    "expected_rules": ["R04"],
+    "expected_warnings": 0,
+    "expected_ignored": ["G99"]
+  }
+]

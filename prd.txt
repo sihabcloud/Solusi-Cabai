@@ -1,0 +1,256 @@
+PRD: Sistem Pakar Identifikasi Hama dan Penyakit Tanaman Cabai
+Pembuat: (isi Nama / NIM) · Versi: 1.0 · Tanggal: 30 November 2026 · Mata kuliah: Sistem Pakar
+1. Ringkasan Produk
+Aplikasi web yang membantu petani cabai dan mahasiswa mengidentifikasi hama atau penyakit tanaman cabai berdasarkan gejala yang terlihat. Pengguna mencentang gejala, lalu sistem menarik kesimpulan dengan metode Forward Chaining dan menampilkan alasan (gejala yang cocok, aturan yang aktif) serta saran penanganan.
+Tampilan mengikuti referensi desain aplikasi mobile bertema hijau: hero besar, kartu putih membulat, tombol pil hijau tua, dan navigasi bawah.
+2. Latar Belakang dan Masalah
+• Gejala berbagai hama dan penyakit cabai mirip satu sama lain (misalnya daun menggulung bisa disebabkan virus, thrips, atau kutu daun), sehingga petani sering salah menduga penyebabnya.
+• Penyuluh pertanian tidak selalu bisa dihubungi cepat.
+• Tugas mata kuliah menuntut aplikasi sistem pakar dengan basis pengetahuan terstruktur, inferensi yang transparan, penjelasan hasil, dan dokumentasi README.md tanpa laporan terpisah.
+3. Tujuan dan Non-Tujuan
+Tujuan
+1.  Mengidentifikasi 10 hama/penyakit cabai dari 19 gejala dengan aturan IF-THEN yang konsisten.
+2.  Menampilkan penjelasan hasil: aturan aktif, fakta terpenuhi, dan jejak penalaran.
+3.  Memenuhi rubrik tugas: kode modular dan bersih, metode benar, README jelas, aplikasi berjalan lancar saat demo.
+4.  Dapat dijalankan dengan mudah, baik versi Python/Streamlit maupun versi web statis (HTML).
+Non-tujuan (di luar lingkup versi 1.0)
+• Diagnosis lewat foto atau kecerdasan buatan.
+• Akun pengguna, basis data server, dan riwayat diagnosis.
+• Rekomendasi dosis pestisida (diarahkan ke penyuluh/dinas pertanian).
+• Aplikasi Android (APK).
+4. Pengguna Sasaran
+Persona
+Kebutuhan
+Hal penting bagi produk
+Petani cabai skala kecil
+Tahu penyebab masalah di kebun dengan cepat
+Bahasa sederhana, tombol besar, nyaman di HP
+Mahasiswa / dosen penilai
+Memahami alur inferensi dan basis pengetahuan
+Penjelasan transparan, kode dan README rapi
+Pelajar / penghobi tanaman
+Belajar mengenal OPT cabai
+Gejala dikelompokkan jelas, saran ringkas
+5. Lingkup Fitur
+MVP (wajib)
+• Pemilihan gejala (19 gejala, 4 kelompok).
+• Mesin inferensi Forward Chaining dengan 10 aturan.
+• Hasil: kesimpulan, alasan, saran, kemungkinan lain, jejak penalaran.
+• Penanganan input kosong, kode tidak valid, tidak ada aturan cocok, dan gejala bertentangan.
+• Disclaimer edukatif.
+• 10 skenario uji dan README.md lengkap.
+Pengembangan lanjutan (opsional)
+• Certainty Factor untuk menampilkan tingkat keyakinan.
+• Foto contoh gejala, lebih banyak aturan, mode gelap penuh.
+• Ekspor hasil diagnosis ke PDF.
+6. Kebutuhan Fungsional
+ID
+Kebutuhan
+Kriteria penerimaan
+FR-01
+Pengguna dapat memilih dan membatalkan pilihan gejala
+Pilihan tersimpan selama sesi; jumlah gejala terpilih tampil
+FR-02
+Gejala dikelompokkan per kategori (Daun, Batang, Buah, Hama)
+Tab kategori berpindah tanpa menghapus pilihan
+FR-03
+Sistem menjalankan Forward Chaining saat tombol Diagnosa ditekan
+Aturan aktif hanya bila semua syaratnya terpenuhi
+FR-04
+Sistem menampilkan semua kesimpulan yang aktif
+Dua aturan aktif menampilkan dua kartu hasil
+FR-05
+Setiap hasil menampilkan alasan (gejala cocok), jenis, dan saran
+Alasan sesuai syarat aturan yang aktif
+FR-06
+Sistem menampilkan kemungkinan lain (aturan yang minimal separuh syaratnya terpenuhi) beserta gejala yang perlu dicek
+Hanya untuk aturan yang belum aktif
+FR-07
+Sistem menampilkan jejak penalaran per iterasi
+Setiap aturan tercatat aktif/tidak aktif beserta syarat yang kurang
+FR-08
+Input kosong ditolak dengan pesan
+Muncul "Pilih minimal 1 gejala", aplikasi tidak crash
+FR-09
+Gejala bertentangan (G06 dan G07) memicu peringatan
+Proses tetap berjalan
+FR-10
+Hasil kosong ditangani
+Pesan "belum ada yang cocok" plus saran ke penyuluh
+FR-11
+Pengguna dapat mengulang diagnosis
+Tombol Diagnosa Ulang mengosongkan pilihan
+7. Kebutuhan Non-Fungsional
+• Kemudahan pakai: dapat dipakai satu tangan di layar HP; teks minimal 14 px; kontras warna memadai.
+• Kinerja: hasil diagnosis muncul kurang dari 1 detik.
+• Keandalan: tidak ada crash untuk input apa pun.
+• Keterpeliharaan: basis pengetahuan terpisah dari kode; menambah aturan cukup mengubah satu berkas data.
+• Portabilitas: versi web statis berjalan di browser modern tanpa instalasi; versi Python butuh Python 3.9+.
+• Responsif: nyaman dari lebar 360 px sampai desktop.
+• Keamanan dan privasi: tidak ada data pribadi yang dikumpulkan atau dikirim ke server.
+8. Basis Pengetahuan
+Gejala (19):
+• Daun: G01 menguning, G02 menggulung ke atas, G03 mengeriting ke bawah dan kecoklatan, G14 bercak bulat berpusat abu-abu, G15 bercak keperakan, G17 berlubang tidak beraturan.
+• Batang/tanaman: G04 kerdil, G06 layu mendadak, G07 layu bertahap, G08 berkas pembuluh coklat, G09 lendir putih keruh.
+• Buah: G10 bercak cekung coklat/hitam, G11 mengering keriput, G12 berlubang dan berbelatung, G13 busuk lunak dan gugur.
+• Hama terlihat: G05 kutu kebul, G16 kutu bergerombol di pucuk, G18 ulat, G19 tungau.
+Aturan (semua syarat dihubungkan AND):
+Aturan
+Syarat
+Kesimpulan
+R01
+G02, G04, G05
+Virus Kuning (Gemini) dengan vektor Kutu Kebul
+R02
+G07, G08
+Layu Fusarium
+R03
+G06, G09
+Layu Bakteri (Ralstonia)
+R04
+G10, G11
+Antraknosa (Patek)
+R05
+G12, G13
+Lalat Buah
+R06
+G01, G14
+Bercak Daun Cercospora
+R07
+G02, G15
+Thrips
+R08
+G02, G16
+Kutu Daun (Aphid)
+R09
+G03, G19
+Tungau
+R10
+G17, G18
+Ulat Grayak
+Rujukan: Semangun (Penyakit-Penyakit Tanaman Hortikultura di Indonesia), publikasi Balitsa/Kementerian Pertanian, dan panduan BPTP/dinas pertanian. Verifikasi dan lengkapi judul, tahun, serta tautan sumber sebelum dikumpulkan.
+9. Logika Inferensi
+1.  Gejala terpilih masuk ke working memory.
+2.  Untuk setiap aturan yang belum aktif, cek apakah semua syaratnya ada di working memory.
+3.  Jika ya, aturan aktif (fired) dan kesimpulan dicatat beserta gejala yang cocok.
+4.  Ulangi sampai tidak ada aturan baru yang aktif.
+5.  Hitung near miss: aturan belum aktif yang minimal 50% syaratnya terpenuhi.
+6.  Kembalikan status (ok, kosong, tidak cocok), daftar aturan aktif, near miss, peringatan, dan jejak.
+Contoh: input G10, G11, G12 mengaktifkan R04 (Antraknosa); R05 baru terpenuhi separuh sehingga tampil sebagai kemungkinan lain dengan catatan "cek G13".
+10. Desain UI/UX
+Layar
+1.  Beranda: hero hijau ("Kenali Hama dan Penyakit, Panen Cabai Sehat"), kartu Cara Kerja 3 langkah, daftar hama/penyakit yang dikenali.
+2.  Pilih gejala: tab kategori, kartu gejala yang bisa dicentang, bilah bawah berisi jumlah gejala dan tombol "Diagnosa Sekarang".
+3.  Hasil: kartu kesimpulan (badge jenis dan aturan, nama, chip alasan, daftar saran), kartu kemungkinan lain, jejak penalaran, tombol Diagnosa Ulang.
+Gaya visual (mengacu pada desain referensi)
+• Warna: hijau tua #2F5E10, latar hijau pucat #E6EFD8, kartu putih, chip hijau muda #DDEACB.
+• Hero bergradasi hijau dengan efek tetes embun; sudut kartu sangat membulat (22 sampai 30 px).
+• Tombol utama berbentuk pil hijau tua selebar kartu; navigasi bawah tiga ikon dengan penanda aktif.
+• Font Poppins (cadangan: sans-serif sistem).
+• Mendukung mode terang dan gelap.
+11. Arsitektur dan Struktur Proyek
+sistem-pakar-cabai/
+├── README.md
+├── requirements.txt
+├── knowledge_base/rules.json   # gejala, aturan, saran, sumber
+├── engine/                     # kb_loader.py, inference_engine.py
+├── app/                        # main.py (Streamlit), theme.py, cli.py
+├── web/index.html              # versi web statis
+└── tests/                      # test_cases.json, run_tests.py
+Pemisahan tanggung jawab: basis pengetahuan (data), mesin inferensi (logika), antarmuka (tampilan). Pemuat basis pengetahuan memvalidasi bahwa setiap gejala pada aturan terdaftar dan ID aturan tidak ganda.
+Teknologi: Python 3.9+, Streamlit (versi web Python), HTML/CSS/JavaScript murni (versi web statis).
+12. Skenario Uji (Penerimaan)
+ID
+Skenario
+Input
+Hasil diharapkan
+T01
+Antraknosa
+G10, G11
+R04
+T02
+Layu Fusarium
+G07, G08
+R02
+T03
+Layu Bakteri
+G06, G09
+R03
+T04
+Virus Kuning
+G02, G04, G05
+R01
+T05
+Dua kesimpulan
+G10, G11, G12, G13
+R04 dan R05
+T06
+Ulat Grayak
+G17, G18
+R10
+T07
+Input kosong
+(kosong)
+Peringatan, tanpa crash
+T08
+Gejala tidak cukup
+G01
+Tidak ada aturan cocok
+T09
+Gejala bertentangan
+G06, G07
+Peringatan konflik
+T10
+Kode tidak valid
+G99, G10, G11
+G99 diabaikan, R04 aktif
+Produk dinyatakan siap bila seluruh skenario lulus (python tests/run_tests.py) dan alur manual di browser berjalan tanpa error.
+13. Rencana Kerja
+Tahap
+Pekerjaan
+Perkiraan
+1
+Verifikasi gejala, aturan, dan sumber rujukan
+1 hari
+2
+Finalisasi mesin inferensi dan tes
+1 hari
+3
+Antarmuka web dan penyesuaian desain
+1 sampai 2 hari
+4
+Lengkapi README.md (identitas, contoh perhitungan, tabel uji)
+1 hari
+5
+Latihan demo dan pengumpulan
+1 hari
+14. Risiko dan Mitigasi
+Risiko
+Dampak
+Mitigasi
+Isi aturan tidak sesuai referensi
+Nilai ketepatan basis pengetahuan turun
+Cocokkan setiap aturan dengan sumber, cantumkan rujukan lengkap
+Gejala berbagai OPT tumpang tindih
+Hasil ganda atau tidak cocok
+Tampilkan near miss dan sarankan penyuluh
+Kendala instalasi saat demo
+Demo gagal
+Siapkan versi web statis sebagai cadangan
+Tidak bisa menjelaskan kode
+Nilai demo turun
+Pahami alur forward_chaining dan struktur rules.json
+Saran dianggap anjuran dosis
+Risiko salah pakai
+Disclaimer edukatif, tanpa dosis
+15. Metrik Keberhasilan
+• 10 dari 10 skenario uji lulus.
+• Aplikasi berjalan tanpa crash selama demo.
+• Setiap hasil menampilkan alasan dan aturan aktif.
+• README.md memuat 6 bagian wajib dari panduan tugas.
+• Selaras dengan rubrik: kualitas kode 30%, ketepatan metode dan basis pengetahuan 30%, kejelasan README 25%, fungsionalitas dan penjelasan hasil 15%.
+16. Pertanyaan Terbuka
+1.  Format pengerjaan (individu atau kelompok) dan tenggat pengumpulan.
+2.  Media pengumpulan (GitHub, LMS, atau Google Drive).
+3.  Apakah demo wajib, dan versi mana yang akan didemokan (Streamlit atau web statis).
+4.  Apakah ingin ditambah Certainty Factor sebagai nilai tambah.
